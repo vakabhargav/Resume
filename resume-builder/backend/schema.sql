@@ -1,0 +1,42 @@
+CREATE DATABASE IF NOT EXISTS resume_builder;
+USE resume_builder;
+
+CREATE TABLE IF NOT EXISTS resumes (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  full_name VARCHAR(100) NOT NULL,
+  email VARCHAR(100) NOT NULL,
+  phone VARCHAR(20),
+  address VARCHAR(255),
+  summary TEXT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS experiences (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  resume_id INT NOT NULL,
+  company VARCHAR(100),
+  position VARCHAR(100),
+  start_date VARCHAR(20),
+  end_date VARCHAR(20),
+  description TEXT,
+  FOREIGN KEY (resume_id) REFERENCES resumes(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS educations (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  resume_id INT NOT NULL,
+  institution VARCHAR(100),
+  degree VARCHAR(100),
+  field_of_study VARCHAR(100),
+  start_date VARCHAR(20),
+  end_date VARCHAR(20),
+  FOREIGN KEY (resume_id) REFERENCES resumes(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS skills (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  resume_id INT NOT NULL,
+  skill_name VARCHAR(100),
+  FOREIGN KEY (resume_id) REFERENCES resumes(id) ON DELETE CASCADE
+);
